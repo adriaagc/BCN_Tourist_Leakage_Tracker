@@ -121,7 +121,7 @@ data/
 
 ## 6. Resultados del modelo XGBoost
 
-El modelo (`XGBClassifier`) se entrenó con **partición cronológica estricta** ($\max(\text{train}) < \min(\text{val}) < \min(\text{test})$) descartando 2023 del entrenamiento (usado solo como histórico de retardos y línea base). Para mitigar el desbalanceo de clases se aplicó *sample weighting* inversamente proporcional a la frecuencia de cada clase, y el ajuste de hiperparámetros se realizó con **optimización bayesiana (`BayesSearchCV`, 40 iteraciones)** optimizando F1-Macro sobre **3 *folds* temporales (*walk-forward*)**.
+El modelo (`XGBClassifier`) se entrenó con **partición cronológica estricta** (`max(train) < min(val) < min(test)`) descartando 2023 del entrenamiento (usado solo como histórico de retardos y línea base). Para mitigar el desbalanceo de clases se aplicó *sample weighting* inversamente proporcional a la frecuencia de cada clase, y el ajuste de hiperparámetros se realizó con **optimización bayesiana (`BayesSearchCV`, 40 iteraciones)** optimizando F1-Macro sobre **3 *folds* temporales (*walk-forward*)**.
 
 ### Partición del dataset y esquema de validación temporal
 
